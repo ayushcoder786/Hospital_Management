@@ -1,8 +1,5 @@
 package com.hospital.contract;
 
-/**
- * Explicit Design-by-Contract verification helper for preconditions, postconditions, and invariants.
- */
 public final class Contracts {
 
     private Contracts() {
