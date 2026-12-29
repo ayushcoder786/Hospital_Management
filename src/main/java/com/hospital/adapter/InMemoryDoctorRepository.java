@@ -30,7 +30,7 @@ public class InMemoryDoctorRepository implements DoctorRepository {
     public List<Doctor> findBySpecialization(Specialization specialization) {
         Contracts.requireNonNull(specialization, "specialization");
         return store.values().stream()
-                .filter(d -> d.getSpecialization() == specialization)
+                .filter(d -> d.getSpecialization().equals(specialization))
                 .toList();
     }
 

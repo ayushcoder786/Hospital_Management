@@ -133,10 +133,12 @@ public class HospitalAppointmentApp {
         boolean running = true;
         while (running) {
             printMenu();
+            System.out.print("Enter your choice: ");
+            System.out.flush();
             if (!scanner.hasNextLine()) {
                 break;
             }
-            String choice = prompt("Enter your choice");
+            String choice = scanner.nextLine().trim();
             System.out.println();
             try {
                 switch (choice) {
@@ -166,7 +168,7 @@ public class HospitalAppointmentApp {
 
     private void printMenu() {
         System.out.println("\n================================================================");
-        System.out.println("   HOSPITAL APPOINTMENT MANAGEMENT SYSTEM (CO1 - CO3)");
+        System.out.println("             HOSPITAL APPOINTMENT MANAGEMENT SYSTEM");
         System.out.println("================================================================");
         System.out.println("  1. View Departments, Doctors & Patients (pre-loaded + new)");
         System.out.println("  2. Register New Department");
@@ -213,13 +215,18 @@ public class HospitalAppointmentApp {
         viewDepartmentsSummary();
         String id = prompt("Doctor ID (e.g., DOC-1004)");
         String name = prompt("Doctor Full Name (e.g., Dr. Rohan Bose)");
-        System.out.println("Specializations: " + Arrays.toString(Specialization.values()));
-        Specialization spec = Specialization.valueOf(prompt("Specialization").toUpperCase());
-        String deptId = prompt("Department ID (e.g., DEPT-CAR)");
+        System.out.println("Preset Specializations: " + Specialization.standardValues()
+                + " (or type any new one, e.g., Dentist)");
+        Specialization spec = Specialization.of(prompt("Specialization"));
+        DepartmentId deptId = DepartmentId.of(prompt("Department ID (e.g., DEPT-CAR)"));
+        boolean deptExists = facade.listDepartments().stream().anyMatch(d -> d.getId().equals(deptId));
+        if (!deptExists) {
+            throw new IllegalArgumentException("Department not registered yet: " + deptId);
+        }
         String fee = prompt("Base Consultation Fee in INR (e.g., 900)");
 
         Doctor doctor = new Doctor(
-                DoctorId.of(id), name, spec, DepartmentId.of(deptId), Money.inr(fee));
+                DoctorId.of(id), name, spec, deptId, Money.inr(fee));
         facade.registerDoctor(doctor);
         System.out.println("Registered: " + doctor);
     }
@@ -396,6 +403,10 @@ public class HospitalAppointmentApp {
 
     private String prompt(String label) {
         System.out.print(label + ": ");
+        System.out.flush();
+        if (!scanner.hasNextLine()) {
+            throw new IllegalStateException("Input stream closed.");
+        }
         return scanner.nextLine().trim();
     }
 }

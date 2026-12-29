@@ -164,6 +164,18 @@ public class DomainModelTest {
                 "Reserving overlapping slot must fail");
         assertThrows(UnsupportedOperationException.class, () -> doctor.getReservedSlots().clear(),
                 "Reserved slots must be unmodifiable");
+
+        // Custom specialization for newly added departments (e.g., Dentist)
+        Department dentistDept = new Department(DepartmentId.of("DEPT-DEN"), "Dentist", 3);
+        Specialization dentistUpper = Specialization.of("DENTIST");
+        Specialization dentistMixed = Specialization.of("Dentist");
+        assertEquals(dentistUpper, dentistMixed, "Specialization equality must normalize case");
+        Doctor dentistDoc = new Doctor(DoctorId.of("DOC-1005"), "Dr. Tanmay Saini",
+                dentistUpper, dentistDept.getId(), Money.inr(750));
+        assertEquals("Dentist", dentistDoc.getSpecialization().getDisplayName(),
+                "Custom specialization display name should format cleanly");
+        assertThrows(PreconditionException.class, () -> Specialization.of("123!"),
+                "Invalid specialization format must fail precondition");
     }
 
     private static void testSealedAppointmentAndBill() {
