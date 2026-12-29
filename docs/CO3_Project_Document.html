@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CO3 Project Document - Hospital Appointment Management System</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 15mm 14mm 15mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.41;
+    color: #1f2937;
+    margin: 0;
+    padding: 0;
+  }
+  .cover-header {
+    border-bottom: 3px solid #4338ca;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .badge {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #3730a3;
+    font-weight: 700;
+    font-size: 8.5pt;
+    padding: 2px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-size: 18pt;
+    color: #0f172a;
+    margin: 2px 0 3px 0;
+  }
+  .subtitle {
+    font-size: 10pt;
+    color: #475569;
+    margin: 0;
+  }
+  h2 {
+    font-size: 11.8pt;
+    color: #312e81;
+    border-left: 4px solid #4f46e5;
+    padding-left: 8px;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 9.8pt;
+    color: #1e293b;
+    margin: 8px 0 4px 0;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 6px 0;
+    text-align: justify;
+  }
+  ul {
+    margin: 3px 0 7px 18px;
+    padding: 0;
+  }
+  li {
+    margin-bottom: 3px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 9px 0;
+    font-size: 8.6pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 4.5px 6.5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #eef2ff;
+    color: #312e81;
+    font-weight: 600;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.4pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 3px solid #4f46e5;
+    border-radius: 4px;
+    padding: 6.5px 8.5px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.9pt;
+    line-height: 1.35;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    margin: 5px 0 7px 0;
+    page-break-inside: avoid;
+  }
+  .diagram-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    padding: 7px;
+    margin: 6px 0 6px 0;
+    page-break-inside: avoid;
+  }
+  .pass {
+    color: #15803d;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+  <div class="cover-header">
+    <div class="badge">COURSE OUTCOME 3 (CO3) — PROJECT DOCUMENT | PROJECT #10</div>
+    <h1>Hospital Appointment Management System</h1>
+    <p class="subtitle">Manage doctors, patients, appointments and availability &mdash; M3 The Cost of Change: Coupling, SOLID &amp; Design Patterns</p>
+  </div>
+
+  <table>
+    <tr>
+      <th style="width: 24%;">Project Title</th>
+      <td>
+        <strong>10. Hospital Appointment Management System</strong><br>
+        <span style="color:#475569;">Manage doctors, patients, appointments and availability.</span>
+      </td>
+    </tr>
+    <tr>
+      <th>CO Topics Covered</th>
+      <td>
+        <strong>CO3 (M3 The cost of change — coupling, SOLID, and patterns costed):</strong><br>
+        &bull; <strong>P05:</strong> Coupling, cohesion (method/field matrix), Law of Demeter, Dependency Inversion, Composition Root &amp; the Delete-the-Infrastructure test<br>
+        &bull; <strong>P06:</strong> God Class teardown (<code>MonolithicHospitalManager</code>), SOLID applied with YAGNI restraint, Creational/Structural/Behavioural patterns, lambdas/streams, and Reflection + Annotations (<code>@RoleContract</code>)<br>
+        &bull; <strong>CO3 Project:</strong> Implement and demonstrate relevant SOLID principles and patterns
+      </td>
+    </tr>
+    <tr>
+      <th>Team Details</th>
+      <td>
+        <strong>Semester:</strong> Semester 5<br>
+        <strong>Team Members:</strong><br>
+        &bull; <code>2500032037</code> &mdash; AKASAPU VENKATA SRI SAI SIDDHU<br>
+        &bull; <code>2500032102</code> &mdash; AYUSH KUMAR<br>
+        &bull; <code>2500032214</code> &mdash; KAMIREDDY MANOJ KUMAR
+      </td>
+    </tr>
+  </table>
+
+  <h2>1. Introduction</h2>
+  <p>
+    Software systems rarely fail on day one—they fail when a change in billing rules, notification channels,
+    or payment gateways ripples across unrelated modules. When a single monolithic class (<code>MonolithicHospitalManager</code>)
+    holds patient records, doctor schedules, <code>if/else</code> pricing rules, GST tax math, card processing, and
+    audit logs together, every requirement change creates a wide <strong>blast radius</strong> and prevents isolated testing.
+  </p>
+  <p>
+    In CO3 (<strong>M3 The Cost of Change</strong>), we refactored the <strong>Hospital Appointment Management System</strong>
+    from the monolithic baseline into cohesive single-actor services wired through inward-facing ports
+    (<strong>Dependency Inversion</strong>), applied Creational, Structural, and Behavioural patterns where change axes
+    justified them, and added <strong>annotation + reflection architectural tests</strong> (<code>@RoleContract</code>) to
+    enforce design boundaries automatically.
+  </p>
+
+  <h2>2. Objectives</h2>
+  <ul>
+    <li>Measure and reduce <strong>blast radius, coupling, and low cohesion</strong> by decomposing <code>MonolithicHospitalManager</code> into single-actor services (<strong>P05, P06</strong>).</li>
+    <li>Apply <strong>Dependency Inversion (DIP)</strong> with domain-owned <code>port</code> interfaces and outward infrastructure <code>adapter</code>s wired solely at the Composition Root (passing the <em>delete-the-infrastructure test</em>).</li>
+    <li>Apply <strong>SOLID</strong> principles pragmatically—replacing 2-axis inheritance explosions with <code>FeeCalculationPolicy</code> Strategy lambdas and composable Decorators, while avoiding pattern-itis / Singletons.</li>
+    <li>Demonstrate <strong>Factory, Strategy, Decorator (observable layer order), Adapter, Facade,</strong> and failure-isolated <strong>Observer</strong>, verified by functional tests and reflection fitness checks.</li>
+  </ul>
+
+  <h2>3. Problem Design &amp; Architecture</h2>
+
+  <h3>3.1 God Class Teardown: Before vs. After Metrics</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Design Metric</th>
+        <th style="width: 37%;">Before (<code>MonolithicHospitalManager</code>)</th>
+        <th>After (SOLID Refactored Architecture)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Responsibilities (SRP)</strong></td>
+        <td>6 mixed actors in 1 class (registry, scheduling, pricing, tax, payment, notifications/audit)</td>
+        <td>Split by actor: <code>ScheduleValidationService</code>, <code>AppointmentBookingService</code>, <code>BillingService</code>, coordinated by <code>HospitalAppointmentFacade</code></td>
+      </tr>
+      <tr>
+        <td><strong>Cohesion (Field/Method Matrix)</strong></td>
+        <td>8 disjoint maps/lists; pricing &amp; card logic touch unrelated collections (high LCOM)</td>
+        <td>Each service only holds collaborators for its single actor; domain entities encapsulate their own invariants</td>
+      </tr>
+      <tr>
+        <td><strong>Extensibility (OCP / 2-Axis Pricing)</strong></td>
+        <td>Hardcoded <code>if/else</code> on <code>feeType</code> string; leaks <code>INR 315.0000</code></td>
+        <td>4 Strategy policies + 2 Decorators = 8+ combinations via composition using 6 classes; new strategies work as lambdas</td>
+      </tr>
+      <tr>
+        <td><strong>Coupling &amp; Testability (DIP)</strong></td>
+        <td>Concrete <code>HashMap</code>s &amp; card check hardcoded inline; impossible to stub payment failures</td>
+        <td><code>com.hospital.port.*</code> interfaces allow instant test doubles &amp; payment-rollback verification</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 Dependency Inversion &amp; Pattern Architecture Diagram</h3>
+  <div class="diagram-box">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 355" width="100%" style="display:block; font-family: 'Segoe UI', Arial, sans-serif;">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+        </marker>
+        <marker id="dip" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+          <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#4338ca" stroke-width="1.5"/>
+        </marker>
+      </defs>
+
+      <!-- Infrastructure / Adapters (Outer Ring depending Inward) -->
+      <rect x="15" y="15" width="890" height="82" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.3" stroke-dasharray="5,3"/>
+      <text x="28" y="32" font-size="9" font-weight="700" fill="#854d0e">INFRASTRUCTURE &amp; COMPOSITION ROOT (Depends Inward — Deletable without breaking core domain/services)</text>
+
+      <g transform="translate(28, 42)">
+        <rect width="205" height="44" rx="4" fill="#ffffff" stroke="#ca8a04"/>
+        <text x="102" y="17" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">InMemory*Repositories (4)</text>
+        <text x="102" y="32" text-anchor="middle" font-size="8" fill="#475569">Department | Doctor | Patient | Appointment</text>
+      </g>
+      <g transform="translate(250, 42)">
+        <rect width="205" height="44" rx="4" fill="#ffffff" stroke="#ca8a04"/>
+        <text x="102" y="17" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">CardPaymentGatewayAdapter</text>
+        <text x="102" y="32" text-anchor="middle" font-size="8" fill="#475569">Adapter defending Money &harr; ExternalCardSdk</text>
+      </g>
+      <g transform="translate(472, 42)">
+        <rect width="205" height="44" rx="4" fill="#ffffff" stroke="#ca8a04"/>
+        <text x="102" y="17" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Email / SmsNotificationChannel</text>
+        <text x="102" y="32" text-anchor="middle" font-size="8" fill="#475569">Outbound communication adapters</text>
+      </g>
+      <g transform="translate(694, 42)">
+        <rect width="196" height="44" rx="4" fill="#ffffff" stroke="#ca8a04"/>
+        <text x="98" y="17" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">HospitalAppointmentApp</text>
+        <text x="98" y="32" text-anchor="middle" font-size="8" fill="#475569">Composition Root (wires ports &amp; adapters)</text>
+      </g>
+
+      <!-- Domain Ports (@RoleContract) -->
+      <rect x="15" y="116" width="890" height="72" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.4"/>
+      <text x="28" y="133" font-size="9" font-weight="700" fill="#312e81">ROLE INTERFACES / PORTS (@RoleContract — ISP: 1–4 methods per seam)</text>
+
+      <g transform="translate(28, 142)">
+        <rect width="205" height="36" rx="4" fill="#ffffff" stroke="#4338ca"/>
+        <text x="102" y="15" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1e1b4b">4 Repository Ports</text>
+        <text x="102" y="28" text-anchor="middle" font-size="7.8" fill="#475569">Patient | Doctor | Dept | Appointment</text>
+      </g>
+      <g transform="translate(250, 142)">
+        <rect width="205" height="36" rx="4" fill="#ffffff" stroke="#4338ca"/>
+        <text x="102" y="15" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1e1b4b">PaymentGatewayPort</text>
+        <text x="102" y="28" text-anchor="middle" font-size="7.8" fill="#475569">charge(ref, Money, token)</text>
+      </g>
+      <g transform="translate(472, 142)">
+        <rect width="205" height="36" rx="4" fill="#ffffff" stroke="#4338ca"/>
+        <text x="102" y="15" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1e1b4b">NotificationChannel &amp; Observer</text>
+        <text x="102" y="28" text-anchor="middle" font-size="7.8" fill="#475569">AuditLog | PatientNotification</text>
+      </g>
+      <g transform="translate(694, 142)">
+        <rect width="196" height="36" rx="4" fill="#ffffff" stroke="#4338ca"/>
+        <text x="98" y="15" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1e1b4b">FeeCalculationPolicy (Lambda)</text>
+        <text x="98" y="28" text-anchor="middle" font-size="7.8" fill="#475569">+ GST / PriorityBooking Decorators</text>
+      </g>
+
+      <!-- Application Services & Patterns -->
+      <g transform="translate(28, 214)">
+        <rect width="210" height="72" rx="5" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+        <text x="105" y="18" text-anchor="middle" font-size="8.2" fill="#166534">&laquo;Facade Pattern&raquo;</text>
+        <text x="105" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">HospitalAppointmentFacade</text>
+        <text x="105" y="50" text-anchor="middle" font-size="8" fill="#334155">Unified entry + payment-failure</text>
+        <text x="105" y="62" text-anchor="middle" font-size="8" fill="#334155">slot rollback orchestration</text>
+      </g>
+
+      <g transform="translate(268, 214)">
+        <rect width="220" height="72" rx="5" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.4"/>
+        <text x="110" y="18" text-anchor="middle" font-size="8.2" fill="#1e40af">&laquo;SRP Service + Observer Pub&raquo;</text>
+        <text x="110" y="34" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">AppointmentBookingService</text>
+        <text x="110" y="50" text-anchor="middle" font-size="8" fill="#334155">Uses AppointmentFactory &amp;</text>
+        <text x="110" y="62" text-anchor="middle" font-size="8" fill="#334155">ScheduleValidationService</text>
+      </g>
+
+      <g transform="translate(518, 214)">
+        <rect width="185" height="72" rx="5" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.4"/>
+        <text x="92" y="18" text-anchor="middle" font-size="8.2" fill="#1e40af">&laquo;SRP Finance Actor&raquo;</text>
+        <text x="92" y="34" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">BillingService</text>
+        <text x="92" y="50" text-anchor="middle" font-size="8" fill="#334155">Evaluates Strategy/Decorators</text>
+        <text x="92" y="62" text-anchor="middle" font-size="8" fill="#334155">and issues ConsultationBill</text>
+      </g>
+
+      <g transform="translate(730, 214)">
+        <rect width="160" height="72" rx="5" fill="#fff1f2" stroke="#be123c" stroke-width="1.4"/>
+        <text x="80" y="18" text-anchor="middle" font-size="8.2" fill="#9f1239">&laquo;Creational + State&raquo;</text>
+        <text x="80" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">AppointmentFactory</text>
+        <text x="80" y="50" text-anchor="middle" font-size="8" fill="#334155">+ Sealed AppointmentState</text>
+        <text x="80" y="62" text-anchor="middle" font-size="8" fill="#334155">(honest state machine)</text>
+      </g>
+
+      <!-- Reflection Guard Banner -->
+      <rect x="28" y="302" width="862" height="38" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+      <text x="459" y="325" text-anchor="middle" font-size="9" font-weight="600" fill="#0f172a">
+        Architectural Fitness Gate (Reflection + @RoleContract): Zero adapter/legacy imports in domain &amp; services | ISP &le; 4 methods | Zero public setters
+      </text>
+
+      <!-- Clean Vertical Inward DIP Arrows -->
+      <line x1="130" y1="86" x2="130" y2="116" stroke="#4338ca" stroke-width="1.3" marker-end="url(#dip)"/>
+      <line x1="352" y1="86" x2="352" y2="116" stroke="#4338ca" stroke-width="1.3" marker-end="url(#dip)"/>
+      <line x1="574" y1="86" x2="574" y2="116" stroke="#4338ca" stroke-width="1.3" marker-end="url(#dip)"/>
+      <line x1="792" y1="86" x2="792" y2="116" stroke="#4338ca" stroke-width="1.3" marker-end="url(#dip)"/>
+
+      <!-- Services to Ports & Collaborators -->
+      <line x1="238" y1="250" x2="268" y2="250" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+      <polyline points="133,214 133,198 610,198 610,214" fill="none" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+      <line x1="378" y1="214" x2="130" y2="178" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+      <line x1="420" y1="214" x2="574" y2="178" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+      <line x1="570" y1="214" x2="352" y2="178" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+      <line x1="650" y1="214" x2="792" y2="178" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+    </svg>
+  </div>
+  <p style="font-size: 8.7pt; color: #475569; text-align: center; margin-top: 2px;">
+    <strong>Figure 1:</strong> CO3 Dependency Inversion (ports in domain, adapters depending inward), SOLID services, and Design Patterns.
+  </p>
+
+  <h2>4. Implementation</h2>
+
+  <h3>4.1 Patterns Applied &amp; Restraint (YAGNI)</h3>
+  <ul>
+    <li><strong>Strategy as Lambdas + Decorator Layer Order:</strong> <code>FeeCalculationPolicy</code> is a <code>@FunctionalInterface</code>, allowing 1-line lambda policies. Composing <code>HospitalGstTaxDecorator</code> and <code>PriorityBookingFeeDecorator</code> makes layer ordering explicitly observable: tax-over-surcharge on INR 1000 gives <code>INR 1298.00</code>, while surcharge-over-tax gives <code>INR 1280.00</code>.</li>
+    <li><strong>Creational Factory &amp; Restraint:</strong> <code>AppointmentFactory</code> assigns category durations (15/30/45 min) and priorities (1–3). We deliberately avoided stateful <code>Singleton</code>s (which leak state across tests) and omitted unnecessary Visitor/Flyweight abstractions.</li>
+    <li><strong>Adapter &amp; Safe Observer:</strong> <code>CardPaymentGatewayAdapter</code> translates <code>Money</code> into an external SDK&rsquo;s raw minor-unit API. <code>AppointmentBookingService.publish()</code> dispatches immutable sealed <code>AppointmentEvent</code>s synchronously in deterministic order with <code>try/catch</code> isolation so a failing observer never aborts audit logging.</li>
+  </ul>
+
+  <h3>4.2 Reflection &amp; Annotations as Build/Test Rules (<code>@RoleContract</code>)</h3>
+  <p>
+    Rather than using reflection for runtime magic, <code>@RoleContract</code> pairs with a reflection test in
+    <code>SolidAndPatternsTest.java</code> to fail the suite if any core class imports an infrastructure adapter or
+    legacy class, if a role seam exceeds 4 methods, or if any domain class exposes a public <code>set*</code> method:
+  </p>
+  <pre>@Retention(RetentionPolicy.RUNTIME) @Target(ElementType.TYPE)
+public @interface RoleContract { String actor(); }
+
+// Verified via reflection in SolidAndPatternsTest:
+assertTrue(!depName.startsWith("com.hospital.adapter.") &amp;&amp; !depName.startsWith("com.hospital.legacy."),
+           "DIP violation: core class depends on infrastructure/legacy");</pre>
+
+  <h2>5. Testing &amp; Results / Discussion</h2>
+  <p>
+    Executed via <code>.\run.bat test</code> (covering all 16 unified tests across CO1–CO3) and <code>.\run.bat demo</code>:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 37%;">Test Case (<code>SolidAndPatternsTest</code>)</th>
+        <th>CO3 Principle / Pattern Verified</th>
+        <th style="width: 10%;">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>CO3: Factory Pattern Assigns Durations &amp; Priorities</code></td>
+        <td>Verifies <code>AppointmentFactory</code> builds Standard (30m, P3), Follow-Up (15m, P2), and Emergency (45m, P1) aggregates.</td>
+        <td class="pass">PASS</td>
+      </tr>
+      <tr>
+        <td><code>CO3: OCP Strategy Lambdas + Observable Decorator Layer Order</code></td>
+        <td>Verifies lambda <code>FeeCalculationPolicy</code> + GST (<code>INR 590.00</code>) and observable Decorator order (<code>1298.00 != 1280.00</code>).</td>
+        <td class="pass">PASS</td>
+      </tr>
+      <tr>
+        <td><code>CO3: Observer Failure Isolation &amp; DIP Payment Failure Rollback</code></td>
+        <td>Verifies a throwing observer does not block <code>AuditLogObserver</code> or notifications, and failed payments roll back slot bookings.</td>
+        <td class="pass">PASS</td>
+      </tr>
+      <tr>
+        <td><code>CO3: SRP Schedule Conflict, Cancel &amp; Rebook Flow</code></td>
+        <td>Verifies <code>ScheduleValidationService</code> rejects overlapping bookings and cancellation frees slots for rebooking.</td>
+        <td class="pass">PASS</td>
+      </tr>
+      <tr>
+        <td><code>CO3: Reflection Fitness Checks (DIP, @RoleContract ISP, Zero Setters)</code></td>
+        <td>Enforces inward-only dependencies, <code>@RoleContract</code> ISP bounds (1–4 methods), and zero public setters via Java Reflection.</td>
+        <td class="pass">PASS</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <pre>=== Observed Full Unified Test Summary ===
+DomainModelTest (CO1)              : 5 passed, 0 failed
+BehaviouralContractAndLspTest (CO2): 6 passed, 0 failed
+SolidAndPatternsTest (CO3)         : 5 passed, 0 failed
+TOTAL                              : 16 passed, 0 failed</pre>
+
+  <p>
+    <strong>Discussion:</strong> In the side-by-side demo, <code>MonolithicHospitalManager</code> leaked floating
+    scale (<code>INR 315.0000</code>) and locked pricing into an <code>if/else</code> block, whereas the refactored
+    <code>HospitalAppointmentFacade</code> delivered exact <code>INR 315.00</code> billing, safe audit/email dispatch,
+    and automatic slot rollback on declined cards.
+  </p>
+
+  <h2>6. Conclusion</h2>
+  <p>
+    By isolating responsibilities by actor, inverting infrastructure dependencies behind <code>@RoleContract</code> ports,
+    composing pricing variations with Strategy lambdas and ordered Decorators, and guarding boundaries with reflection
+    fitness checks, the <strong>Hospital Appointment Management System</strong> achieves low coupling, high cohesion, and
+    predictable blast radius across future changes.
+  </p>
+
+  <h2>7. Future Work</h2>
+  <ul>
+    <li><strong>External Persistence &amp; Payment Adapters:</strong> Swap <code>InMemory*Repository</code> and <code>CardPaymentGatewayAdapter</code> with JDBC/JPA repositories and real REST payment webhooks without changing any domain or service class.</li>
+    <li><strong>Web UI / REST Layer:</strong> Expose <code>HospitalAppointmentFacade</code> through a lightweight HTTP API or desktop GUI for hospital reception desks.</li>
+  </ul>
+
+</body>
+</html>

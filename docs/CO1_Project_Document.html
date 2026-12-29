@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CO1 Project Document - Hospital Appointment Management System</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 15mm 14mm 15mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 9.8pt;
+    line-height: 1.42;
+    color: #1f2937;
+    margin: 0;
+    padding: 0;
+  }
+  .cover-header {
+    border-bottom: 3px solid #1d4ed8;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .badge {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    font-weight: 700;
+    font-size: 8.5pt;
+    padding: 2px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-size: 18pt;
+    color: #0f172a;
+    margin: 2px 0 3px 0;
+  }
+  .subtitle {
+    font-size: 10pt;
+    color: #475569;
+    margin: 0;
+  }
+  h2 {
+    font-size: 12pt;
+    color: #1e3a8a;
+    border-left: 4px solid #2563eb;
+    padding-left: 8px;
+    margin-top: 13px;
+    margin-bottom: 5px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10pt;
+    color: #1e293b;
+    margin: 8px 0 4px 0;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 6px 0;
+    text-align: justify;
+  }
+  ul {
+    margin: 3px 0 7px 18px;
+    padding: 0;
+  }
+  li {
+    margin-bottom: 3px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 9px 0;
+    font-size: 8.8pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 4.5px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.6pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 3px solid #2563eb;
+    border-radius: 4px;
+    padding: 7px 9px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.2pt;
+    line-height: 1.38;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    margin: 5px 0 8px 0;
+    page-break-inside: avoid;
+  }
+  .uml-container {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    padding: 7px;
+    margin: 6px 0 6px 0;
+    page-break-inside: avoid;
+  }
+  .pass {
+    color: #15803d;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+  <div class="cover-header">
+    <div class="badge">COURSE OUTCOME 1 (CO1) — PROJECT DOCUMENT | PROJECT #10</div>
+    <h1>Hospital Appointment Management System</h1>
+    <p class="subtitle">Manage doctors, patients, appointments and availability &mdash; M1 Modelling I: Domain Model &amp; UML Diagram</p>
+  </div>
+
+  <table>
+    <tr>
+      <th style="width: 24%;">Project Title</th>
+      <td>
+        <strong>10. Hospital Appointment Management System</strong><br>
+        <span style="color:#475569;">Manage doctors, patients, appointments and availability.</span>
+      </td>
+    </tr>
+    <tr>
+      <th>CO Topics Covered</th>
+      <td>
+        <strong>CO1 (M1 Modelling I — Objects that hold their shape, and types that carry the design):</strong><br>
+        &bull; <strong>P01:</strong> Classes, objects, constructors, domain entities, and invariants written before fields<br>
+        &bull; <strong>P02:</strong> Encapsulation (closing the 5 doorways), immutable <code>Money</code> (<code>paise</code> as <code>long</code> with <code>plus/minus/times/allocate</code>), strongly typed IDs, sealed hierarchies, identity vs. value equality, and PECS collections<br>
+        &bull; <strong>CO1 Project:</strong> Complete domain model and UML class diagram
+      </td>
+    </tr>
+    <tr>
+      <th>Team Details</th>
+      <td>
+        <strong>Semester:</strong> Semester 5<br>
+        <strong>Team Members:</strong><br>
+        &bull; <code>2500032037</code> &mdash; AKASAPU VENKATA SRI SAI SIDDHU<br>
+        &bull; <code>2500032102</code> &mdash; AYUSH KUMAR<br>
+        &bull; <code>2500032214</code> &mdash; KAMIREDDY MANOJ KUMAR
+      </td>
+    </tr>
+  </table>
+
+  <h2>1. Introduction</h2>
+  <p>
+    An outpatient clinic must coordinate doctors, patients, appointments, and time-slot availability accurately.
+    When an object model uses public setters, unvalidated constructors, raw string identifiers, or IEEE-754
+    <code>double</code> prices, illegal states leak directly into memory: negative or drifting fares (<code>0.1 + 0.2 != 0.3</code>),
+    swapped patient/doctor IDs, overlapping bookings, or completed appointments missing clinical notes.
+  </p>
+  <p>
+    In CO1 (<strong>M1 Modelling I</strong>), we built the core domain model of the <strong>Hospital Appointment
+    Management System</strong> so that every object holds its shape: invariants are stated as sentences before fields,
+    construction acts as the gatekeeper, illegal states are made unrepresentable via typed IDs and a sealed
+    <code>AppointmentState</code> hierarchy, and monetary values store exact paise as <code>long</code>.
+  </p>
+
+  <h2>2. Objectives</h2>
+  <ul>
+    <li>Define single-field, multi-field, and temporal invariants as explicit sentences before declaring fields (<strong>P01</strong>).</li>
+    <li>Close the <strong>five guarantee doorways</strong> (no public setters bypassing rules, no escaping collection references, no mutable elements inside collections, validated constructors, honest <code>equals/hashCode</code>) following <em>Tell, Don&rsquo;t Ask</em> (<strong>P02</strong>).</li>
+    <li>Implement immutable, currency-aware <code>Money</code> using <code>long minorUnits</code> (paise) with <code>plus</code>, <code>minus</code>, <code>times</code>, and lossless <code>allocate</code> instead of <code>double</code> (<strong>P02</strong>).</li>
+    <li>Make illegal states unrepresentable using typed IDs (<code>PatientId</code>, <code>DoctorId</code>, <code>DepartmentId</code>, <code>AppointmentId</code>, <code>BillId</code>) and a <code>sealed interface AppointmentState</code>.</li>
+    <li>Document entities, value objects, relationships, and multiplicities in a clear <strong>UML Class Diagram</strong>.</li>
+  </ul>
+
+  <h2>3. Problem Design &amp; Architecture</h2>
+  <p>
+    Domain types are organized into <code>com.hospital.domain.value</code> (immutable value objects with structural
+    equality suitable as <code>HashMap</code> cache keys) and <code>com.hospital.domain.entity</code> (entities with
+    typed-ID identity equality and encapsulated state transitions).
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Component</th>
+        <th style="width: 19%;">Category &amp; Equality</th>
+        <th>Sentence Invariants &amp; Design Guarantee</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>Money</code></td>
+        <td>Value Object<br>(Structural equality)</td>
+        <td>Stores exact <code>long minorUnits</code> (paise) + ISO-4217 <code>Currency</code>; <code>minorUnits &gt;= 0</code>. Supports <code>plus</code>, <code>minus</code>, <code>times</code>, and remainder-preserving <code>allocate</code>.</td>
+      </tr>
+      <tr>
+        <td><code>PatientId</code>, <code>DoctorId</code>, <code>DepartmentId</code>, <code>AppointmentId</code>, <code>BillId</code></td>
+        <td>Typed IDs<br>(Structural equality)</td>
+        <td>Regex-validated identifiers (e.g., <code>PAT-XXXX</code>, <code>DOC-XXXX</code>). Expressions passing a <code>DoctorId</code> for a <code>PatientId</code> fail to compile.</td>
+      </tr>
+      <tr>
+        <td><code>TimeSlot</code> &amp; <code>ContactInfo</code></td>
+        <td>Value Objects<br>(Structural equality)</td>
+        <td>Temporal invariant: <code>endTime &gt; startTime</code>; <code>overlapsWith()</code> prevents double-booking. <code>ContactInfo</code> validates phone/email/address at construction.</td>
+      </tr>
+      <tr>
+        <td><code>Department</code></td>
+        <td>Entity<br>(Identity: <code>DepartmentId</code>)</td>
+        <td><code>0 &lt;= floorNumber &lt;= 30</code>; returns <code>Collections.unmodifiableList(assignedDoctors)</code> to prevent escaping references.</td>
+      </tr>
+      <tr>
+        <td><code>Patient</code></td>
+        <td>Entity<br>(Identity: <code>PatientId</code>)</td>
+        <td>Temporal invariant: <code>!dateOfBirth.isAfter(today)</code>; defensive copy of allergies plus PECS methods (<code>? extends String</code> / <code>? super String</code>).</td>
+      </tr>
+      <tr>
+        <td><code>Doctor</code></td>
+        <td>Entity<br>(Identity: <code>DoctorId</code>)</td>
+        <td><code>!baseConsultationFee.isZero()</code>; multi-element schedule invariant ensuring no two slots in <code>reservedSlots</code> overlap.</td>
+      </tr>
+      <tr>
+        <td><code>Appointment</code> &amp; <code>AppointmentState</code></td>
+        <td>Aggregate + Sealed Hierarchy<br>(Identity: <code>AppointmentId</code>)</td>
+        <td>Sealed states (<code>Requested</code>, <code>Confirmed</code>, <code>Completed</code>, <code>Cancelled</code>, <code>NoShow</code>) make clinical/cancellation notes impossible outside their valid state.</td>
+      </tr>
+      <tr>
+        <td><code>ConsultationBill</code></td>
+        <td>Immutable Record Entity</td>
+        <td>Binds <code>BillId</code>, <code>AppointmentId</code>, base fee, net payable <code>Money</code> (same currency), pricing summary, and payment transaction ID.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3.1 UML Class Diagram — Hospital Appointment Management System (CO1 Domain Model)</h3>
+  <div class="uml-container">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 620" width="100%" style="display:block; font-family: 'Segoe UI', Arial, sans-serif;">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+        </marker>
+        <marker id="diamond-filled" viewBox="0 0 12 8" refX="0" refY="4" markerWidth="10" markerHeight="8" orient="auto">
+          <path d="M 0 4 L 6 0 L 12 4 L 6 8 z" fill="#1e3a8a"/>
+        </marker>
+      </defs>
+
+      <!-- Department -->
+      <g transform="translate(20, 20)">
+        <rect width="245" height="145" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+        <rect width="245" height="30" rx="4" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+        <text x="122" y="13" text-anchor="middle" font-size="8.5" fill="#1e40af">&laquo;Entity&raquo;</text>
+        <text x="122" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Department</text>
+        <line x1="0" y1="90" x2="245" y2="90" stroke="#94a3b8" stroke-width="1"/>
+        <text x="8" y="45" font-size="9" fill="#1f2937">- id: DepartmentId</text>
+        <text x="8" y="58" font-size="9" fill="#1f2937">- name: String</text>
+        <text x="8" y="71" font-size="9" fill="#1f2937">- floorNumber: int</text>
+        <text x="8" y="84" font-size="9" fill="#1f2937">- assignedDoctors: List&lt;DoctorId&gt;</text>
+        <text x="8" y="106" font-size="9" fill="#1f2937">+ assignDoctor(DoctorId): void</text>
+        <text x="8" y="119" font-size="9" fill="#1f2937">+ removeDoctor(DoctorId): boolean</text>
+        <text x="8" y="132" font-size="9" fill="#1f2937">+ getAssignedDoctors(): List&lt;DoctorId&gt;</text>
+      </g>
+
+      <!-- Doctor -->
+      <g transform="translate(325, 20)">
+        <rect width="265" height="165" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+        <rect width="265" height="30" rx="4" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+        <text x="132" y="13" text-anchor="middle" font-size="8.5" fill="#1e40af">&laquo;Entity&raquo;</text>
+        <text x="132" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Doctor</text>
+        <line x1="0" y1="108" x2="265" y2="108" stroke="#94a3b8" stroke-width="1"/>
+        <text x="8" y="45" font-size="9" fill="#1f2937">- id: DoctorId</text>
+        <text x="8" y="58" font-size="9" fill="#1f2937">- fullName: String</text>
+        <text x="8" y="71" font-size="9" fill="#1f2937">- specialization: Specialization</text>
+        <text x="8" y="84" font-size="9" fill="#1f2937">- baseConsultationFee: Money</text>
+        <text x="8" y="97" font-size="9" fill="#1f2937">- reservedSlots: List&lt;TimeSlot&gt;</text>
+        <text x="8" y="123" font-size="9" fill="#1f2937">+ isAvailable(TimeSlot): boolean</text>
+        <text x="8" y="136" font-size="9" fill="#1f2937">+ reserveSlot(TimeSlot): void</text>
+        <text x="8" y="149" font-size="9" fill="#1f2937">+ releaseSlot(TimeSlot): void</text>
+      </g>
+
+      <!-- Patient -->
+      <g transform="translate(650, 20)">
+        <rect width="250" height="165" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+        <rect width="250" height="30" rx="4" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+        <text x="125" y="13" text-anchor="middle" font-size="8.5" fill="#1e40af">&laquo;Entity&raquo;</text>
+        <text x="125" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Patient</text>
+        <line x1="0" y1="115" x2="250" y2="115" stroke="#94a3b8" stroke-width="1"/>
+        <text x="8" y="45" font-size="9" fill="#1f2937">- id: PatientId</text>
+        <text x="8" y="58" font-size="9" fill="#1f2937">- fullName: String</text>
+        <text x="8" y="71" font-size="9" fill="#1f2937">- dateOfBirth: LocalDate</text>
+        <text x="8" y="84" font-size="9" fill="#1f2937">- bloodGroup: String</text>
+        <text x="8" y="97" font-size="9" fill="#1f2937">- contactInfo: ContactInfo</text>
+        <text x="8" y="110" font-size="9" fill="#1f2937">- allergies: List&lt;String&gt;</text>
+        <text x="8" y="130" font-size="9" fill="#1f2937">+ getAgeOn(LocalDate): int</text>
+        <text x="8" y="143" font-size="9" fill="#1f2937">+ addAllergies(Collection&lt;? extends String&gt;)</text>
+        <text x="8" y="156" font-size="9" fill="#1f2937">+ copyAllergiesInto(Collection&lt;? super String&gt;)</text>
+      </g>
+
+      <!-- ConsultationBill -->
+      <g transform="translate(20, 240)">
+        <rect width="225" height="150" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+        <rect width="225" height="30" rx="4" fill="#e0f2fe" stroke="#1e3a8a" stroke-width="1.5"/>
+        <text x="112" y="13" text-anchor="middle" font-size="8.5" fill="#0369a1">&laquo;Entity / Immutable&raquo;</text>
+        <text x="112" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">ConsultationBill</text>
+        <line x1="0" y1="125" x2="225" y2="125" stroke="#94a3b8" stroke-width="1"/>
+        <text x="8" y="45" font-size="9" fill="#1f2937">- billId: BillId</text>
+        <text x="8" y="58" font-size="9" fill="#1f2937">- appointmentId: AppointmentId</text>
+        <text x="8" y="71" font-size="9" fill="#1f2937">- patientId: PatientId</text>
+        <text x="8" y="84" font-size="9" fill="#1f2937">- baseConsultationFee: Money</text>
+        <text x="8" y="97" font-size="9" fill="#1f2937">- netPayable: Money</text>
+        <text x="8" y="110" font-size="9" fill="#1f2937">- pricingSummary: String</text>
+        <text x="8" y="139" font-size="9" fill="#1f2937">+ getNetPayable(): Money</text>
+      </g>
+
+      <!-- Appointment -->
+      <g transform="translate(308, 235)">
+        <rect width="292" height="195" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+        <rect width="292" height="30" rx="4" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+        <text x="146" y="13" text-anchor="middle" font-size="8.5" fill="#1e40af">&laquo;Aggregate Entity&raquo;</text>
+        <text x="146" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Appointment</text>
+        <line x1="0" y1="115" x2="292" y2="115" stroke="#94a3b8" stroke-width="1"/>
+        <text x="8" y="45" font-size="9" fill="#1f2937">- id: AppointmentId</text>
+        <text x="8" y="58" font-size="9" fill="#1f2937">- patientId: PatientId / doctorId: DoctorId</text>
+        <text x="8" y="71" font-size="9" fill="#1f2937">- type: AppointmentType</text>
+        <text x="8" y="84" font-size="9" fill="#1f2937">- slot: TimeSlot</text>
+        <text x="8" y="97" font-size="9" fill="#1f2937">- state: AppointmentState (sealed)</text>
+        <text x="8" y="110" font-size="9" fill="#1f2937">- priorityLevel: int / reasonForVisit: String</text>
+        <text x="8" y="132" font-size="9" fill="#1f2937">+ confirm(): void</text>
+        <text x="8" y="146" font-size="9" fill="#1f2937">+ reschedule(TimeSlot): void</text>
+        <text x="8" y="160" font-size="9" fill="#1f2937">+ complete(String notes): void</text>
+        <text x="8" y="174" font-size="9" fill="#1f2937">+ cancel(String reason): void</text>
+        <text x="8" y="188" font-size="9" fill="#1f2937">+ markNoShow(): void</text>
+      </g>
+
+      <!-- Sealed AppointmentState & Enums -->
+      <g transform="translate(660, 235)">
+        <rect width="240" height="82" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.3"/>
+        <text x="120" y="14" text-anchor="middle" font-size="8.5" fill="#b91c1c">&laquo;sealed interface&raquo;</text>
+        <text x="120" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">AppointmentState</text>
+        <line x1="0" y1="33" x2="240" y2="33" stroke="#fca5a5"/>
+        <text x="8" y="47" font-size="8.5" fill="#1f2937">Requested | Confirmed | NoShow(markedAt)</text>
+        <text x="8" y="60" font-size="8.5" fill="#1f2937">Completed(clinicalNotes, completedAt)</text>
+        <text x="8" y="73" font-size="8.5" fill="#1f2937">Cancelled(cancellationReason, cancelledAt)</text>
+      </g>
+
+      <g transform="translate(660, 330)">
+        <rect width="240" height="62" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1.3"/>
+        <text x="120" y="14" text-anchor="middle" font-size="8.5" fill="#b45309">&laquo;Enumeration&raquo;</text>
+        <text x="120" y="26" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Specialization</text>
+        <line x1="0" y1="32" x2="240" y2="32" stroke="#fcd34d"/>
+        <text x="8" y="45" font-size="8" fill="#1f2937">CARDIOLOGY, NEUROLOGY, ORTHOPEDICS,</text>
+        <text x="8" y="56" font-size="8" fill="#1f2937">PEDIATRICS, GENERAL_MEDICINE, DERMATOLOGY</text>
+      </g>
+
+      <g transform="translate(660, 405)">
+        <rect width="240" height="58" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1.3"/>
+        <text x="120" y="14" text-anchor="middle" font-size="8.5" fill="#b45309">&laquo;Enumeration&raquo;</text>
+        <text x="120" y="26" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">AppointmentType</text>
+        <line x1="0" y1="32" x2="240" y2="32" stroke="#fcd34d"/>
+        <text x="8" y="48" font-size="8" fill="#1f2937">STANDARD(30m), FOLLOW_UP(15m), EMERGENCY(45m)</text>
+      </g>
+
+      <!-- Value Objects Row -->
+      <g transform="translate(20, 460)">
+        <rect width="235" height="145" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+        <rect width="235" height="30" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+        <text x="117" y="13" text-anchor="middle" font-size="8.5" fill="#166534">&laquo;ValueObject / Immutable&raquo;</text>
+        <text x="117" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Money (paise as long)</text>
+        <line x1="0" y1="68" x2="235" y2="68" stroke="#86efac"/>
+        <text x="8" y="45" font-size="9" fill="#1f2937">- final long minorUnits (paise)</text>
+        <text x="8" y="58" font-size="9" fill="#1f2937">- final Currency currency</text>
+        <text x="8" y="83" font-size="9" text-decoration="underline" fill="#1f2937">+ inr(long): Money / inrPaise(long): Money</text>
+        <text x="8" y="96" font-size="9" fill="#1f2937">+ plus(Money): Money</text>
+        <text x="8" y="109" font-size="9" fill="#1f2937">+ minus(Money): Money</text>
+        <text x="8" y="122" font-size="9" fill="#1f2937">+ times(long / BigDecimal): Money</text>
+        <text x="8" y="135" font-size="9" fill="#1f2937">+ allocate(int parts): List&lt;Money&gt;</text>
+      </g>
+
+      <g transform="translate(295, 475)">
+        <rect width="210" height="130" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+        <rect width="210" height="30" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+        <text x="105" y="13" text-anchor="middle" font-size="8.5" fill="#166534">&laquo;ValueObject / Immutable&raquo;</text>
+        <text x="105" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">TimeSlot</text>
+        <line x1="0" y1="78" x2="210" y2="78" stroke="#86efac"/>
+        <text x="8" y="45" font-size="9" fill="#1f2937">- final LocalDate date</text>
+        <text x="8" y="58" font-size="9" fill="#1f2937">- final LocalTime startTime</text>
+        <text x="8" y="71" font-size="9" fill="#1f2937">- final LocalTime endTime</text>
+        <text x="8" y="94" font-size="9" fill="#1f2937">+ durationMinutes(): long</text>
+        <text x="8" y="108" font-size="9" fill="#1f2937">+ overlapsWith(TimeSlot): boolean</text>
+      </g>
+
+      <g transform="translate(530, 480)">
+        <rect width="175" height="110" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+        <rect width="175" height="30" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+        <text x="87" y="13" text-anchor="middle" font-size="8.5" fill="#166534">&laquo;ValueObject&raquo;</text>
+        <text x="87" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">ContactInfo</text>
+        <text x="8" y="46" font-size="9" fill="#1f2937">- final String phoneNumber</text>
+        <text x="8" y="61" font-size="9" fill="#1f2937">- final String email</text>
+        <text x="8" y="76" font-size="9" fill="#1f2937">- final String address</text>
+        <line x1="0" y1="84" x2="175" y2="84" stroke="#86efac"/>
+        <text x="8" y="100" font-size="8.5" fill="#475569">regex-validated fields</text>
+      </g>
+
+      <g transform="translate(725, 485)">
+        <rect width="175" height="115" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+        <rect width="175" height="30" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+        <text x="87" y="13" text-anchor="middle" font-size="8.5" fill="#166534">&laquo;Typed IDs&raquo;</text>
+        <text x="87" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Domain Identifiers</text>
+        <text x="8" y="46" font-size="9" fill="#1f2937">&bull; PatientId (PAT-XXXX)</text>
+        <text x="8" y="61" font-size="9" fill="#1f2937">&bull; DoctorId (DOC-XXXX)</text>
+        <text x="8" y="76" font-size="9" fill="#1f2937">&bull; DepartmentId (DEPT-XXX)</text>
+        <text x="8" y="91" font-size="9" fill="#1f2937">&bull; AppointmentId (APT-XXXX)</text>
+        <text x="8" y="106" font-size="9" fill="#1f2937">&bull; BillId (BILL-XXXX)</text>
+      </g>
+
+      <!-- Relationships -->
+      <line x1="265" y1="80" x2="325" y2="80" stroke="#334155" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <text x="272" y="74" font-size="8.5" fill="#334155">1</text>
+      <text x="303" y="74" font-size="8.5" fill="#334155">0..*</text>
+      <text x="273" y="94" font-size="8" fill="#475569">assigns</text>
+
+      <polyline points="590,70 622,70 622,360 660,360" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+      <line x1="450" y1="235" x2="450" y2="185" stroke="#334155" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <text x="455" y="227" font-size="8.5" fill="#334155">0..*</text>
+      <text x="455" y="198" font-size="8.5" fill="#334155">1</text>
+
+      <polyline points="560,235 560,208 750,208 750,185" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <text x="565" y="227" font-size="8.5" fill="#334155">0..*</text>
+      <text x="755" y="198" font-size="8.5" fill="#334155">1</text>
+
+      <line x1="245" y1="315" x2="308" y2="315" stroke="#334155" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <text x="251" y="309" font-size="8.5" fill="#334155">1</text>
+      <text x="292" y="309" font-size="8.5" fill="#334155">1</text>
+      <text x="276" y="329" text-anchor="middle" font-size="8" fill="#475569">bills</text>
+
+      <line x1="135" y1="390" x2="135" y2="460" stroke="#1e3a8a" stroke-width="1.3" marker-start="url(#diamond-filled)" marker-end="url(#arrow)"/>
+      <polyline points="325,155 275,155 275,515 255,515" fill="none" stroke="#1e3a8a" stroke-width="1.3" marker-start="url(#diamond-filled)" marker-end="url(#arrow)"/>
+      <line x1="400" y1="430" x2="400" y2="475" stroke="#1e3a8a" stroke-width="1.3" marker-start="url(#diamond-filled)" marker-end="url(#arrow)"/>
+      <polyline points="685,185 685,198 632,198 632,480" fill="none" stroke="#1e3a8a" stroke-width="1.3" marker-start="url(#diamond-filled)" marker-end="url(#arrow)"/>
+
+      <!-- Appointment *-- AppointmentState & -> AppointmentType -->
+      <line x1="600" y1="278" x2="660" y2="278" stroke="#b91c1c" stroke-width="1.3" marker-start="url(#diamond-filled)" marker-end="url(#arrow)"/>
+      <polyline points="600,415 620,415 620,435 660,435" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+    </svg>
+  </div>
+  <p style="font-size: 8.8pt; color: #475569; text-align: center; margin-top: 2px;">
+    <strong>Figure 1:</strong> CO1 Domain Model UML Class Diagram showing entities, immutable <code>Money</code> (paise as <code>long</code>), sealed <code>AppointmentState</code>, typed IDs, and multiplicities.
+  </p>
+
+  <h2>4. Implementation</h2>
+  <h3>4.1 Money Is Not a Number: Paise as <code>long</code> (<code>Money.java</code>)</h3>
+  <p>
+    Binary floating point (<code>double</code>) suffers from representation error (e.g., <code>0.1 + 0.2 = 0.30000000000000004</code>).
+    <code>Money</code> stores minor units (paise) as <code>long</code>, enforces non-negativity and currency equality, and
+    distributes remainders losslessly in <code>allocate(int parts)</code>.
+  </p>
+  <pre>public final class Money implements Comparable&lt;Money&gt; {
+    private final long minorUnits; // paise for INR
+    private final Currency currency;
+
+    public Money plus(Money other) {
+        requireSameCurrency(other);
+        return new Money(Math.addExact(this.minorUnits, other.minorUnits), this.currency);
+    }
+
+    public List&lt;Money&gt; allocate(int parts) {
+        long baseShare = this.minorUnits / parts, remainder = this.minorUnits % parts;
+        List&lt;Money&gt; shares = new ArrayList&lt;&gt;(parts);
+        for (int i = 0; i &lt; parts; i++)
+            shares.add(new Money(baseShare + (i &lt; remainder ? 1L : 0L), this.currency));
+        return List.copyOf(shares); // sum of shares == this.minorUnits identically
+    }
+}</pre>
+
+  <h3>4.2 Closing the Five Doorways &amp; Making Illegal States Unrepresentable</h3>
+  <ul>
+    <li><strong>Sealed State Hierarchy (<code>AppointmentState.java</code>):</strong> <code>Completed(clinicalNotes, completedAt)</code> and <code>Cancelled(cancellationReason, cancelledAt)</code> validate required text inside their compact constructors; <code>Requested</code> and <code>Confirmed</code> states cannot hold terminal notes.</li>
+    <li><strong>Typed IDs &amp; Compile-Time Rejection:</strong> Expressions such as <code>doctorRepository.findById(patientId)</code> or <code>Money.inr(500).plus(Money.usd(10))</code> fail at compile time or constructor gatekeeping.</li>
+    <li><strong>Defensive Copying &amp; PECS:</strong> <code>Patient</code> uses <code>Collections.unmodifiableList(allergies)</code> plus <code>addAllergies(Collection&lt;? extends String&gt;)</code> and <code>copyAllergiesInto(Collection&lt;? super String&gt;)</code>; nested state records are <code>static</code> by default (zero inner-class leak).</li>
+  </ul>
+
+  <h2>5. Testing &amp; Results / Discussion</h2>
+  <p>
+    Executed via <code>.\run.bat test</code> (<code>DomainModelTest.java</code>) to verify invariants, immutability, equality contracts, and sealed states:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 34%;">Test Case (<code>DomainModelTest</code>)</th>
+        <th>Verified M1 CO1 Guarantee</th>
+        <th style="width: 10%;">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>CO1: Immutable Money (paise long) Plus/Minus/Times/Allocate</code></td>
+        <td>Verifies <code>80000L</code> paise, <code>0.10 + 0.20 == 0.30</code>, lossless <code>allocate(3)</code> on INR 100.00 (<code>33.34, 33.33, 33.33</code>), and currency/negative checks.</td>
+        <td class="pass">PASS</td>
+      </tr>
+      <tr>
+        <td><code>CO1: Typed IDs &amp; Safe HashMap Cache Keys</code></td>
+        <td>Verifies normalized equality, <code>equals/hashCode</code> contract, <code>Money</code> as a safe <code>HashMap</code> key, and invalid ID rejection.</td>
+        <td class="pass">PASS</td>
+      </tr>
+      <tr>
+        <td><code>CO1: Patient Defensive Copy, PECS &amp; Entity Identity</code></td>
+        <td>Confirms caller list mutation safety, <code>? extends</code>/<code>? super</code> PECS helpers, and entity identity equality on <code>PatientId</code>.</td>
+        <td class="pass">PASS</td>
+      </tr>
+      <tr>
+        <td><code>CO1: Department &amp; Doctor Slot Overlap Protection</code></td>
+        <td>Verifies overlapping slots fail while adjacent slots (09:00–09:30, 09:30–10:00) succeed; slot list is unmodifiable.</td>
+        <td class="pass">PASS</td>
+      </tr>
+      <tr>
+        <td><code>CO1: Sealed AppointmentState &amp; Immutable Bill</code></td>
+        <td>Verifies sealed <code>Requested &rarr; Confirmed &rarr; Completed</code> transitions, blank-note rejection, and bill immutability.</td>
+        <td class="pass">PASS</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <pre>=== Observed Test Output ===
+[PASS] CO1: Immutable Money (paise long) Plus/Minus/Times/Allocate
+[PASS] CO1: Typed IDs &amp; Safe HashMap Cache Keys
+[PASS] CO1: Patient Defensive Copy, PECS &amp; Entity Identity
+[PASS] CO1: Department &amp; Doctor Slot Overlap Protection
+[PASS] CO1: Sealed AppointmentState &amp; Immutable Bill
+DomainModelTest (CO1) : 5 passed, 0 failed</pre>
+
+  <h2>6. Conclusion</h2>
+  <p>
+    Modeling invariants as sentences before fields, storing <code>Money</code> in exact <code>long</code> paise,
+    separating entity identity from value equality, and sealing appointment states produced a reliable CO1 domain
+    model where illegal hospital states cannot be constructed or persisted.
+  </p>
+
+  <h2>7. Future Work</h2>
+  <ul>
+    <li><strong>CO2 Extension:</strong> Add formal Design-by-Contract assertions (preconditions, postconditions, invariants) and Liskov-substitutable fee, scheduling, and notification interfaces.</li>
+    <li><strong>CO3 Extension:</strong> Apply SOLID principles, Dependency Inversion ports/adapters, God Class refactoring, and patterns (Strategy, Decorator, Factory, Observer, Facade), plus database persistence.</li>
+  </ul>
+
+</body>
+</html>

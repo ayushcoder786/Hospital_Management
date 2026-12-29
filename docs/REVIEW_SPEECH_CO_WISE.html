@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Review Speech &amp; Viva Script (CO-Wise) - Hospital Appointment Management System</title>
+<style>
+  @page {
+    size: A4;
+    margin: 13mm 15mm 13mm 15mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.42;
+    color: #1f2937;
+    margin: 0;
+    padding: 0;
+  }
+  .header {
+    border-bottom: 3px solid #1e3a8a;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .badge {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #1e3a8a;
+    font-weight: 700;
+    font-size: 8.5pt;
+    padding: 2px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-size: 17.5pt;
+    color: #0f172a;
+    margin: 2px 0 3px 0;
+  }
+  .meta {
+    font-size: 9.2pt;
+    color: #334155;
+    margin: 3px 0 0 0;
+  }
+  h2 {
+    font-size: 11.8pt;
+    color: #1e3a8a;
+    border-left: 4px solid #2563eb;
+    padding-left: 8px;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    page-break-after: avoid;
+  }
+  h2.co2 {
+    color: #115e59;
+    border-left-color: #0d9488;
+  }
+  h2.co3 {
+    color: #312e81;
+    border-left-color: #4f46e5;
+  }
+  .speech-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #2563eb;
+    border-radius: 5px;
+    padding: 8px 11px;
+    margin: 5px 0 8px 0;
+    font-style: normal;
+  }
+  .speech-box.co2 {
+    border-left-color: #0d9488;
+    background: #f0fdfa;
+  }
+  .speech-box.co3 {
+    border-left-color: #4f46e5;
+    background: #eef2ff;
+  }
+  .speech-box p {
+    margin: 0 0 5px 0;
+    text-align: justify;
+  }
+  .speech-box p:last-child {
+    margin-bottom: 0;
+  }
+  .files-box {
+    background: #ffffff;
+    border: 1px dashed #94a3b8;
+    border-radius: 4px;
+    padding: 5px 9px;
+    font-size: 8.6pt;
+    margin-bottom: 8px;
+    page-break-inside: avoid;
+  }
+  .files-box strong {
+    color: #0f172a;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.4pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 3px solid #0f172a;
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.3pt;
+    line-height: 1.35;
+    margin: 4px 0 6px 0;
+    page-break-inside: avoid;
+  }
+  ol, ul {
+    margin: 3px 0 7px 18px;
+    padding: 0;
+  }
+  li {
+    margin-bottom: 3px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5px 0 8px 0;
+    font-size: 8.7pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+  tr {
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="badge">PROJECT REVIEW &amp; VIVA SPEECH SCRIPT | PROJECT #10</div>
+    <h1>Hospital Appointment Management System</h1>
+    <p class="meta">
+      <strong>Scope:</strong> Manage doctors, patients, appointments and availability &nbsp;|&nbsp;
+      <strong>Team:</strong> <code>2500032037</code> AKASAPU VENKATA SRI SAI SIDDHU, <code>2500032102</code> AYUSH KUMAR, <code>2500032214</code> KAMIREDDY MANOJ KUMAR
+    </p>
+  </div>
+
+  <h2>0. Opening Speech (20 Seconds)</h2>
+  <div class="speech-box">
+    <p>
+      &ldquo;Good morning Sir. Our team is presenting Project #10: <strong>Hospital Appointment Management System</strong>,
+      which manages doctors, patients, appointments, and time-slot availability.
+    </p>
+    <p>
+      Instead of building three separate toy programs, we built <strong>one unified, menu-driven Java application</strong>
+      where CO1, CO2, and CO3 build cleanly on top of each other&mdash;from an invariant-safe domain model in CO1, to formal
+      contracts and Liskov-substitutable role interfaces in CO2, to a SOLID, Dependency-Inverted architecture with design
+      patterns and reflection-enforced rules in CO3. I will walk you through our design CO by CO, and then run all 16
+      automated tests and the live interactive menu.&rdquo;
+    </p>
+  </div>
+
+  <h2>1. CO1 Speech &mdash; M1 Modelling I: Domain Model, Invariants &amp; Types (~2 Minutes)</h2>
+  <div class="speech-box">
+    <p>
+      &ldquo;Sir, in <strong>CO1</strong>, our goal was to make sure objects always hold their shape so invalid hospital data
+      cannot exist in memory.
+    </p>
+    <p>
+      First, before declaring fields, we wrote <strong>invariants as sentences</strong>&mdash;covering single-field, multi-field,
+      and temporal invariants. For example, <code>TimeSlot</code> guarantees <code>endTime</code> is strictly after
+      <code>startTime</code>; <code>Patient</code> guarantees date of birth is not in the future; and <code>Doctor</code>
+      guarantees no two <code>reservedSlots</code> overlap.
+    </p>
+    <p>
+      Second, we closed the <strong>five guarantee doorways</strong> and followed <em>Tell, Don&rsquo;t Ask</em>:
+      (1) zero public <code>set*</code> setters anywhere in our entities or value objects&mdash;state changes only through domain
+      methods like <code>Appointment.confirm()</code>, <code>reschedule()</code>, <code>complete()</code>, and
+      <code>cancel()</code>; (2) no escaping references&mdash;collections like <code>Doctor.getReservedSlots()</code>,
+      <code>Department.getAssignedDoctors()</code>, and <code>Patient.getAllergies()</code> return
+      <code>Collections.unmodifiableList(...)</code>, and <code>Patient</code> defensively copies incoming collections;
+      (3) constructors act as gatekeepers&mdash;every invalid input fails immediately at construction.
+    </p>
+    <p>
+      Third, for <strong><code>Money</code></strong>, we avoided <code>double</code> completely because IEEE-754 binary floating
+      point drifts on base-10 fractions like <code>0.1 + 0.2</code>. In <code>Money.java</code>, we store exact paise
+      (<code>minorUnits</code>) as a <strong><code>long</code></strong> paired with an ISO-4217 <code>Currency</code>,
+      supporting <code>plus()</code>, <code>minus()</code>, <code>times()</code>, and a lossless
+      <strong><code>allocate()</code></strong> method that distributes remainder paise 1 paisa at a time&mdash;for example
+      splitting <code>INR 100.00</code> into <code>33.34, 33.33, 33.33</code> without losing a single paisa.
+    </p>
+    <p>
+      Fourth, we made <strong>illegal states unrepresentable</strong> using strongly <strong>typed IDs</strong>
+      (<code>PatientId</code>, <code>DoctorId</code>, <code>DepartmentId</code>, <code>AppointmentId</code>,
+      <code>BillId</code>) so swapping a <code>DoctorId</code> for a <code>PatientId</code> fails at compile time, and a
+      <strong><code>sealed interface AppointmentState</code></strong> (<code>Requested</code>, <code>Confirmed</code>,
+      <code>Completed</code>, <code>Cancelled</code>, <code>NoShow</code>) so clinical notes can only exist in
+      <code>Completed</code> and cancellation reasons only in <code>Cancelled</code>.
+    </p>
+    <p>
+      Finally, we separated <strong>entity identity equality</strong> (comparing <code>Patient</code>, <code>Doctor</code>,
+      <code>Department</code>, and <code>Appointment</code> strictly by their typed ID) from <strong>value equality</strong>
+      (comparing <code>Money</code>, <code>TimeSlot</code>, and <code>ContactInfo</code> across all fields so they act as
+      safe <code>HashMap</code> cache keys), and used <strong>PECS</strong> (<code>? extends String</code> and
+      <code>? super String</code>) in <code>Patient</code> allergy methods.&rdquo;
+    </p>
+  </div>
+  <div class="files-box">
+    <strong>Files to show Sir if asked:</strong>
+    <code>Money.java</code> &bull; <code>AppointmentState.java</code> &bull; <code>Appointment.java</code> &bull;
+    <code>Patient.java</code> &bull; <code>Doctor.java</code> &bull; <code>documents/CO1_Project_Document.pdf</code> (UML Class Diagram)
+  </div>
+
+  <h2 class="co2">2. CO2 Speech &mdash; M2 Modelling II: Behavioural Contracts &amp; LSP (~2 Minutes)</h2>
+  <div class="speech-box co2">
+    <p>
+      &ldquo;Sir, in <strong>CO2</strong>, we focused on <strong>contracts before code</strong> and <strong>Liskov Substitution</strong>.
+    </p>
+    <p>
+      A Java signature only tells the compiler parameter and return types&mdash;it hides the <strong>six contract clauses</strong>:
+      preconditions, postconditions, invariants, side-effect rules, exception semantics, and nullability/collection guarantees.
+      In <code>Contracts.java</code>, every violation tells us which clause broke and <strong>who broke it</strong>:
+      <code>PreconditionException</code> blames the <strong>caller</strong> (<code>Caller broke @pre</code>), whereas
+      <code>PostconditionException</code> and <code>InvariantException</code> blame the <strong>implementer</strong>
+      (<code>Implementer broke @post</code> / <code>@invariant</code>).
+    </p>
+    <p>
+      For choosing abstractions, we picked <strong><code>interface</code></strong> for open, zero-coupling seams
+      (<code>SlotAllocator</code>, <code>FeeCalculationPolicy</code>, <code>SchedulingRule</code>,
+      <code>NotificationChannel</code>), <strong><code>abstract class</code></strong> when sharing wrapped state
+      (<code>FeePolicyDecorator</code>), and <strong><code>sealed interface</code></strong> when closing states to a fixed
+      set (<code>AppointmentState</code>).
+    </p>
+    <p>
+      To demonstrate contract-first design on availability, we wrote <strong><code>SlotAllocator.java</code></strong> in
+      Javadoc <strong>before any implementation</strong>&mdash;specifying OPD hours (<code>08:00&ndash;20:00</code>), duration
+      bounds (<code>15&ndash;120</code> min), conflict-free postconditions, non-null <code>Optional</code> return, and a strict
+      <strong>pure-query side-effect ban</strong> (must not mutate <code>Doctor.reservedSlots</code>). Then we built
+      <strong>three implementations</strong>: <code>EarliestSlotAllocator</code> (forward scan),
+      <code>LatestSlotAllocator</code> (backward scan), and <code>BufferedGapSlotAllocator</code> (prefers a 15-minute
+      buffer around existing slots and falls back to an unbuffered free slot if needed so it never weakens the base
+      postcondition).
+    </p>
+    <p>
+      We also enforce <strong>LSP</strong> across <code>FeeCalculationPolicy</code> and <code>NotificationChannel</code>
+      (accepting <code>Patient</code> so Email and SMS share the exact same precondition without subtype preconditions or
+      <code>instanceof</code> checks). In <code>BehaviouralContractAndLspTest.java</code>, <strong>one shared contract
+      suite</strong> judges all three <code>SlotAllocator</code>s and catches <strong>three saboteurs</strong>: a mutating
+      <code>SlotAllocator</code>, a throwing senior-only <code>FeeCalculationPolicy</code>, and a null-returning
+      <code>NotificationChannel</code>.&rdquo;
+    </p>
+  </div>
+  <div class="files-box">
+    <strong>Files to show Sir if asked:</strong>
+    <code>SlotAllocator.java</code> &bull; <code>BufferedGapSlotAllocator.java</code> &bull; <code>Contracts.java</code> &bull;
+    <code>BehaviouralContractAndLspTest.java</code> &bull; <code>documents/CO2_Project_Document.pdf</code>
+  </div>
+
+  <h2 class="co3">3. CO3 Speech &mdash; M3 The Cost of Change: SOLID, Patterns &amp; Reflection (~2 Minutes)</h2>
+  <div class="speech-box co3">
+    <p>
+      &ldquo;Sir, in <strong>CO3</strong>, we focused on reducing the <strong>blast radius</strong> of changes using
+      coupling/cohesion, Dependency Inversion, SOLID principles, and cost-justified patterns.
+    </p>
+    <p>
+      We kept our before-refactoring baseline in <code>MonolithicHospitalManager.java</code> to demonstrate the
+      <strong>God Class teardown</strong>: originally one class mixed 8 unrelated collections, <code>if/else</code> pricing
+      strings, concrete <code>HashMap</code> storage, card validation, and email logs&mdash;even leaking
+      <code>INR 315.0000</code> scale. We refactored it along <strong>Single Responsibility (one actor per service)</strong> into
+      <code>ScheduleValidationService</code>, <code>AppointmentBookingService</code>, and <code>BillingService</code>,
+      unified under <code>HospitalAppointmentFacade</code> (which rolls back the doctor&rsquo;s slot if payment fails).
+    </p>
+    <p>
+      For <strong>Dependency Inversion (DIP)</strong>, all domain ports live inward under <code>com.hospital.port</code>,
+      while infrastructure adapters live outward under <code>com.hospital.adapter</code> and depend inward. Only the
+      <strong>Composition Root</strong> (<code>HospitalAppointmentApp</code>) wires them&mdash;so deleting the infrastructure
+      package leaves the entire core compilable.
+    </p>
+    <p>
+      For <strong>Design Patterns</strong>, we avoided pattern-itis and stateful Singletons, applying patterns only where
+      change axes justified them: (1) <strong>Strategy as Lambdas + Decorator</strong>&mdash;<code>FeeCalculationPolicy</code>
+      is a <code>@FunctionalInterface</code> allowing 1-line lambda policies, while <code>HospitalGstTaxDecorator</code> and
+      <code>PriorityBookingFeeDecorator</code> compose 2-axis pricing and prove <strong>layer order is observable</strong>
+      (<code>(1000 + 100) * 1.18 = 1298.00</code> vs <code>(1000 * 1.18) + 100 = 1280.00</code>); (2)
+      <strong>Factory</strong> (<code>AppointmentFactory</code> setting 15/30/45 min durations and priorities 1&ndash;3); (3)
+      <strong>Adapter</strong> (<code>CardPaymentGatewayAdapter</code> defending <code>Money</code> against an external
+      primitive SDK); and (4) <strong>Safe Observer</strong> (<code>AppointmentBookingService.publish()</code> isolating
+      observer errors via <code>try/catch</code> so a failing subscriber never blocks <code>AuditLogObserver</code>).
+    </p>
+    <p>
+      Finally, instead of runtime reflection magic, we added the <strong><code>@RoleContract</code></strong> annotation paired
+      with a reflection fitness test in <code>SolidAndPatternsTest.java</code> that fails the build if any core class imports
+      <code>adapter</code> or <code>legacy</code>, if a role seam exceeds 4 methods, or if any domain class exposes a public
+      <code>set*</code> setter.&rdquo;
+    </p>
+  </div>
+  <div class="files-box">
+    <strong>Files to show Sir if asked:</strong>
+    <code>MonolithicHospitalManager.java</code> vs <code>HospitalAppointmentFacade.java</code> &bull;
+    <code>PriorityBookingFeeDecorator.java</code> &bull; <code>CardPaymentGatewayAdapter.java</code> &bull;
+    <code>SolidAndPatternsTest.java</code> &bull; <code>documents/CO3_Project_Document.pdf</code>
+  </div>
+
+  <h2>4. Live Demo Flow During Review (1 Minute)</h2>
+  <pre>.\run.bat test   # Runs all 16 tests: CO1 (5/5), CO2 (6/6), CO3 (5/5)
+.\run.bat        # Launches the interactive menu-driven application</pre>
+  <ol>
+    <li>Enter <strong><code>1</code></strong> &rarr; Show pre-loaded Departments, Doctors, and Patients.</li>
+    <li>Enter <strong><code>11</code></strong> &rarr; Select <code>DOC-1001</code>, default date, <code>30</code> min, <code>09:00</code>&ndash;<code>17:00</code>, option <strong><code>3</code></strong> (<code>BufferedGapSlotAllocator</code>) &rarr; Shows suggested free slot.</li>
+    <li>Enter <strong><code>5</code></strong> &rarr; Book &amp; Bill <code>PAT-2001</code> with <code>DOC-1001</code>, <code>1</code> (Standard), default date, <code>10:00</code>, <code>"Cardiac review"</code>, <code>3</code> (Insurance), <code>yes</code> (5% GST), <code>TOK-1234</code> &rarr; Generates <code>BILL-5001</code> for <code>INR 315.00</code>.</li>
+    <li>Enter <strong><code>10</code></strong> &rarr; Show Email/SMS receipts and <code>AuditLogObserver</code> entries.</li>
+    <li><em>(Optional Contract Demo)</em> Enter <strong><code>5</code></strong> again for <code>10:15</code> on <code>DOC-1001</code> &rarr; Triggers <code>[PRECONDITION (Caller broke @pre) VIOLATION]</code>.</li>
+  </ol>
+
+  <h2>5. Rapid-Fire Viva Q&amp;A Cheat Sheet</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 38%;">Expected Question from Sir</th>
+        <th>Crisp Spoken Answer</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Why <code>long</code> paise instead of <code>double</code> in <code>Money</code>?</strong></td>
+        <td><code>double</code> drifts on base-10 decimals (<code>0.1 + 0.2 != 0.3</code>). Storing paise as <code>long</code> gives exact integer arithmetic, clean <code>equals/hashCode</code> for cache keys, and lossless remainder splitting in <code>allocate()</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Give an example of an unrepresentable illegal state.</strong></td>
+        <td>In <code>AppointmentState</code>, <code>Requested</code> and <code>Confirmed</code> literally lack <code>clinicalNotes</code> and <code>cancellationReason</code> fields, and typed IDs stop <code>DoctorId</code>/<code>PatientId</code> swaps at compile time.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Who is blamed by <code>PreconditionException</code> vs <code>PostconditionException</code>?</strong></td>
+        <td><code>PreconditionException</code> blames the <strong>caller</strong> (invalid input or wrong state for <code>@pre</code>); <code>PostconditionException</code> / <code>InvariantException</code> blames the <strong>implementer</strong> (<code>@post</code> / <code>@invariant</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>4. Why does <code>BufferedGapSlotAllocator</code> fall back to unbuffered slots?</strong></td>
+        <td>To obey <strong>LSP</strong>: returning <code>Optional.empty()</code> when a valid slot exists inside the window would weaken <code>SlotAllocator</code>&rsquo;s postcondition.</td>
+      </tr>
+      <tr>
+        <td><strong>5. What are the 4 LSP violation signals and how did you catch them?</strong></td>
+        <td>Throwing overrides, empty overrides, added preconditions, and <code>instanceof</code> checks. Our shared contract suites catch three saboteurs (side-effect mutator, added senior-only thrower, empty/null return).</td>
+      </tr>
+      <tr>
+        <td><strong>6. What is the &ldquo;Delete-the-Infrastructure test&rdquo;?</strong></td>
+        <td>Deleting <code>com.hospital.adapter</code> leaves domain, policy, service, and facade classes compiling cleanly because dependencies point inward to <code>com.hospital.port</code>&mdash;verified automatically via reflection.</td>
+      </tr>
+      <tr>
+        <td><strong>7. Why does Decorator layer order matter?</strong></td>
+        <td>18% GST <em>after</em> flat <code>INR 100</code> gives <code>INR 1298.00</code>, whereas GST <em>before</em> flat <code>INR 100</code> gives <code>INR 1280.00</code>, proving composition order is observable.</td>
+      </tr>
+      <tr>
+        <td><strong>8. Why did you avoid the Singleton pattern?</strong></td>
+        <td>Global mutable Singletons couple callers to shared state and break unit test isolation; instead, dependencies are injected cleanly from the Composition Root.</td>
+      </tr>
+      <tr>
+        <td><strong>9. How is your Observer made failure-safe?</strong></td>
+        <td><code>AppointmentBookingService.publish()</code> isolates each observer inside a <code>try/catch</code> so a failing subscriber never blocks <code>AuditLogObserver</code> or remaining notifications.</td>
+      </tr>
+      <tr>
+        <td><strong>10. How are annotations &amp; reflection used without runtime magic?</strong></td>
+        <td><code>@RoleContract</code> marks role seams so a test inspects classes via reflection and fails the build on outward dependencies, bloated interfaces (&gt;4 methods), or public <code>set*</code> setters.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>

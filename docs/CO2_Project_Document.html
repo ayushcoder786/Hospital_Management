@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CO2 Project Document - Hospital Appointment Management System</title>
+<style>
+  @page {
+    size: A4;
+    margin: 12.5mm 15mm 12.5mm 15mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 9.7pt;
+    line-height: 1.42;
+    color: #1f2937;
+    margin: 0;
+    padding: 0;
+  }
+  .cover-header {
+    border-bottom: 3px solid #0f766e;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .badge {
+    display: inline-block;
+    background: #ccfbf1;
+    color: #115e59;
+    font-weight: 700;
+    font-size: 8.5pt;
+    padding: 2px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-size: 18pt;
+    color: #0f172a;
+    margin: 2px 0 3px 0;
+  }
+  .subtitle {
+    font-size: 10pt;
+    color: #475569;
+    margin: 0;
+  }
+  h2 {
+    font-size: 12pt;
+    color: #115e59;
+    border-left: 4px solid #0d9488;
+    padding-left: 8px;
+    margin-top: 9px;
+    margin-bottom: 4px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10pt;
+    color: #1e293b;
+    margin: 5px 0 3px 0;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 5px 0;
+    text-align: justify;
+  }
+  ul {
+    margin: 2px 0 6px 18px;
+    padding: 0;
+  }
+  li {
+    margin-bottom: 2px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5px 0 7px 0;
+    font-size: 8.6pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 4px 6.5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f0fdfa;
+    color: #115e59;
+    font-weight: 600;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.5pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 3px solid #0d9488;
+    border-radius: 4px;
+    padding: 7px 9px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8pt;
+    line-height: 1.36;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    margin: 5px 0 8px 0;
+    page-break-inside: avoid;
+  }
+  .diagram-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    padding: 7px;
+    margin: 6px 0 6px 0;
+    page-break-inside: avoid;
+  }
+  .pass {
+    color: #15803d;
+    font-weight: 700;
+  }
+  .caught {
+    color: #b91c1c;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+  <div class="cover-header">
+    <div class="badge">COURSE OUTCOME 2 (CO2) — PROJECT DOCUMENT | PROJECT #10</div>
+    <h1>Hospital Appointment Management System</h1>
+    <p class="subtitle">Manage doctors, patients, appointments and availability &mdash; M2 Modelling II: Behavioural Contracts &amp; LSP</p>
+  </div>
+
+  <table>
+    <tr>
+      <th style="width: 24%;">Project Title</th>
+      <td>
+        <strong>10. Hospital Appointment Management System</strong><br>
+        <span style="color:#475569;">Manage doctors, patients, appointments and availability.</span>
+      </td>
+    </tr>
+    <tr>
+      <th>CO Topics Covered</th>
+      <td>
+        <strong>CO2 (M2 Modelling II — Contracts before code, Liskov &amp; Interface Segregation):</strong><br>
+        &bull; <strong>P03:</strong> Design by Contract (<code>@pre</code>, <code>@post</code>, <code>@invariant</code>, the 6 hidden contract clauses, and caller vs. implementer blame messages)<br>
+        &bull; <strong>P04:</strong> Liskov Substitution Principle (direction rule, 4 violation signals), Interface vs. Abstract Class vs. Sealed Type, Role Interfaces, and shared contract tests with saboteurs<br>
+        &bull; <strong>CO2 Project:</strong> Contract-first <code>SlotAllocator</code> (3 implementations judged by one suite) and full behavioural contract verification
+      </td>
+    </tr>
+    <tr>
+      <th>Team Details</th>
+      <td>
+        <strong>Semester:</strong> Semester 5<br>
+        <strong>Team Members:</strong><br>
+        &bull; <code>2500032037</code> &mdash; AKASAPU VENKATA SRI SAI SIDDHU<br>
+        &bull; <code>2500032102</code> &mdash; AYUSH KUMAR<br>
+        &bull; <code>2500032214</code> &mdash; KAMIREDDY MANOJ KUMAR
+      </td>
+    </tr>
+  </table>
+
+  <h2>1. Introduction</h2>
+  <p>
+    A Java method signature specifies parameter and return types, yet leaves the real behavioural rules unspoken:
+    whether an appointment slot search mutates a doctor&rsquo;s schedule, which time window is valid, whether
+    <code>null</code> may be returned, or who is at fault when a discount policy rejects valid patients.
+  </p>
+  <p>
+    In CO2 (<strong>M2 Modelling II</strong>), we applied <strong>Design by Contract (DbC)</strong> and the
+    <strong>Liskov Substitution Principle (LSP)</strong> across the <strong>Hospital Appointment Management System</strong>.
+    Every contract is stated before method bodies, role interfaces sit at real architectural seams (<code>SlotAllocator</code>,
+    <code>FeeCalculationPolicy</code>, <code>SchedulingRule</code>, <code>NotificationChannel</code>), and a single shared
+    contract suite judges all implementations—and catches contract-breaking saboteurs.
+  </p>
+
+  <h2>2. Objectives</h2>
+  <ul>
+    <li>Document and enforce <strong>preconditions, postconditions, and invariants</strong> before method bodies, addressing all six clauses outside a Java signature (<strong>P03</strong>).</li>
+    <li>Produce diagnostic violation exceptions identifying <em>which clause broke</em> and <em>who broke it</em>: <strong>Caller</strong> (<code>PreconditionException</code>) vs. <strong>Implementer</strong> (<code>PostconditionException</code>, <code>InvariantException</code>).</li>
+    <li>Apply <strong>LSP</strong> rigorously: subtypes may weaken preconditions and strengthen postconditions, avoiding all four violation signals (throwing overrides, empty overrides, added preconditions, and <code>instanceof</code> checks) (<strong>P04</strong>).</li>
+    <li>Design <code>SlotAllocator</code> contract-first in Javadoc, build three interchangeable implementations (<code>EarliestSlotAllocator</code>, <code>LatestSlotAllocator</code>, <code>BufferedGapSlotAllocator</code>), and verify them—plus intentional saboteurs—using one shared test suite.</li>
+  </ul>
+
+  <h2>3. Problem Design &amp; Architecture</h2>
+
+  <h3>3.1 The Six Contract Clauses Beyond a Method Signature</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Hidden Contract Clause</th>
+        <th>Enforcement in Hospital Appointment Management System</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Preconditions (Caller)</strong></td>
+        <td><code>Contracts.require(...)</code> validates non-null arguments, OPD hours (<code>08:00–20:00</code>), slot duration (<code>15–120</code> min), and valid state before transition (e.g., only <code>REQUESTED</code> appointments can be confirmed).</td>
+      </tr>
+      <tr>
+        <td><strong>2. Postconditions (Implementer)</strong></td>
+        <td><code>Contracts.ensure(...)</code> verifies returned slot matches requested date/duration, fee stays within <code>[0, 3 &times; baseFee]</code> in the same currency, and cancellation releases the doctor&rsquo;s reserved slot.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Class Invariants</strong></td>
+        <td><code>Contracts.invariant(...)</code> guarantees no overlapping slots in <code>Doctor.reservedSlots</code>, positive consultation fee, and consistent state-specific records inside <code>Appointment</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>4. Side-Effect Rules</strong></td>
+        <td><code>SlotAllocator.findAvailableSlot</code> and <code>SchedulingRule.evaluate</code> are strictly pure queries (no mutation of <code>Doctor</code>); <code>reserveSlot</code> mutates exactly one slot.</td>
+      </tr>
+      <tr>
+        <td><strong>5. Failure Semantics</strong></td>
+        <td>Caller mistakes throw <code>PreconditionException</code>; broken promises throw <code>PostconditionException</code> / <code>InvariantException</code>; valid inputs never throw unexpected exceptions.</td>
+      </tr>
+      <tr>
+        <td><strong>6. Nullability &amp; Collection Rules</strong></td>
+        <td><code>SlotAllocator</code> always returns non-null <code>Optional&lt;TimeSlot&gt;</code>; getters return <code>Collections.unmodifiableList(...)</code> views.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 Choosing Interface vs. Abstract Class vs. Sealed Type</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Construct</th>
+        <th style="width: 44%;">Selection Rule (Cost in One Sentence)</th>
+        <th>Project Usage</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>interface</code></td>
+        <td>Lowest coupling and open extensibility—anyone can implement a role without sharing inheritance state.</td>
+        <td><code>SlotAllocator</code>, <code>FeeCalculationPolicy</code>, <code>SchedulingRule</code>, <code>NotificationChannel</code></td>
+      </tr>
+      <tr>
+        <td><code>abstract class</code></td>
+        <td>Shares concrete fields/template wiring across closely related decorators at the cost of single inheritance.</td>
+        <td><code>FeePolicyDecorator</code> (holds wrapped <code>FeeCalculationPolicy</code>)</td>
+      </tr>
+      <tr>
+        <td><code>sealed interface</code></td>
+        <td>Closes the contract to a fixed set of variants so callers get exhaustive compile-time pattern matching.</td>
+        <td><code>AppointmentState</code> (<code>Requested</code>, <code>Confirmed</code>, <code>Completed</code>, <code>Cancelled</code>, <code>NoShow</code>)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3.3 Architecture &amp; Shared Contract Testing Diagram</h3>
+  <div class="diagram-box">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" width="100%" style="display:block; font-family: 'Segoe UI', Arial, sans-serif;">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+        </marker>
+        <marker id="impl" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+          <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+        </marker>
+      </defs>
+
+      <!-- Caller Side -->
+      <g transform="translate(20, 25)">
+        <rect width="205" height="90" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="102" y="20" text-anchor="middle" font-size="8.5" fill="#115e59">&laquo;Caller / Service&raquo;</text>
+        <text x="102" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">HospitalAppointmentFacade</text>
+        <line x1="0" y1="45" x2="205" y2="45" stroke="#99f6e4"/>
+        <text x="10" y="61" font-size="8.5" fill="#334155">Calls role interfaces uniformly</text>
+        <text x="10" y="75" font-size="8.5" fill="#334155">(Zero instanceof branching)</text>
+      </g>
+
+      <!-- Shared Contract Suite -->
+      <g transform="translate(20, 175)">
+        <rect width="205" height="145" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+        <text x="102" y="18" text-anchor="middle" font-size="8.5" fill="#1e40af">&laquo;Shared Test Harness&raquo;</text>
+        <text x="102" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">BehaviouralContractAndLspTest</text>
+        <line x1="0" y1="42" x2="205" y2="42" stroke="#bfdbfe"/>
+        <text x="10" y="59" font-size="8.5" fill="#1f2937">&bull; verifySlotAllocatorContract()</text>
+        <text x="10" y="74" font-size="8.5" fill="#1f2937">&bull; verifyFeePolicyContract()</text>
+        <text x="10" y="89" font-size="8.5" fill="#1f2937">&bull; verifyNotificationChannelContract()</text>
+        <line x1="0" y1="98" x2="205" y2="98" stroke="#bfdbfe"/>
+        <text x="10" y="114" font-size="8.5" font-weight="700" fill="#15803d">Judges ALL 3 real impls [PASS]</text>
+        <text x="10" y="129" font-size="8.5" font-weight="700" fill="#b91c1c">Catches Saboteurs [CAUGHT]</text>
+      </g>
+
+      <!-- Role Interfaces -->
+      <g transform="translate(310, 20)">
+        <rect width="250" height="105" rx="5" fill="#ffffff" stroke="#0f766e" stroke-width="1.7"/>
+        <rect width="250" height="28" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="125" y="12" text-anchor="middle" font-size="8" fill="#115e59">&laquo;Role Interface / Contract-First&raquo;</text>
+        <text x="125" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">SlotAllocator</text>
+        <text x="8" y="44" font-size="8.5" fill="#1f2937">+ findAvailableSlot(Doctor, date, dur, start, end)</text>
+        <text x="8" y="59" font-size="8" fill="#475569">@pre 15&lt;=dur&lt;=120, OPD 08:00-20:00</text>
+        <text x="8" y="73" font-size="8" fill="#475569">@post slot available, in window, non-null Optional</text>
+        <text x="8" y="87" font-size="8" fill="#475569">@side-effect pure query (no Doctor mutation)</text>
+      </g>
+
+      <g transform="translate(310, 145)">
+        <rect width="250" height="85" rx="5" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+        <rect width="250" height="26" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="125" y="11" text-anchor="middle" font-size="8" fill="#115e59">&laquo;Role Interface / LSP&raquo;</text>
+        <text x="125" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">FeeCalculationPolicy</text>
+        <text x="8" y="42" font-size="8.5" fill="#1f2937">+ calculateFee(patient, doctor, slot, type): Money</text>
+        <text x="8" y="57" font-size="8" fill="#475569">@post 0 &lt;= fee &lt;= 3 * baseFee; same currency</text>
+        <text x="8" y="71" font-size="8" fill="#475569">Standard | Senior | Insurance | Emergency | +GST</text>
+      </g>
+
+      <g transform="translate(310, 248)">
+        <rect width="250" height="75" rx="5" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+        <rect width="250" height="26" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="125" y="11" text-anchor="middle" font-size="8" fill="#115e59">&laquo;Role Interfaces / ISP&raquo;</text>
+        <text x="125" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">NotificationChannel &amp; SchedulingRule</text>
+        <text x="8" y="43" font-size="8.5" fill="#1f2937">+ send(Patient, subject, msg): DeliveryReceipt</text>
+        <text x="8" y="58" font-size="8.5" fill="#1f2937">+ evaluate(Doctor, TimeSlot): RuleEvaluation</text>
+      </g>
+
+      <!-- Implementations + Saboteur -->
+      <g transform="translate(640, 15)">
+        <rect width="260" height="32" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.3"/>
+        <text x="130" y="20" text-anchor="middle" font-size="9.5" font-weight="600" fill="#166534">EarliestSlotAllocator (PASS)</text>
+      </g>
+      <g transform="translate(640, 55)">
+        <rect width="260" height="32" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.3"/>
+        <text x="130" y="20" text-anchor="middle" font-size="9.5" font-weight="600" fill="#166534">LatestSlotAllocator (PASS)</text>
+      </g>
+      <g transform="translate(640, 95)">
+        <rect width="260" height="36" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.3"/>
+        <text x="130" y="16" text-anchor="middle" font-size="9.2" font-weight="600" fill="#166534">BufferedGapSlotAllocator (PASS)</text>
+        <text x="130" y="29" text-anchor="middle" font-size="7.8" fill="#15803d">Falls back to unbuffered slot to uphold @post</text>
+      </g>
+
+      <g transform="translate(640, 150)">
+        <rect width="260" height="42" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.3"/>
+        <text x="130" y="17" text-anchor="middle" font-size="9" font-weight="600" fill="#166534">Standard / Senior / Insurance / Emergency</text>
+        <text x="130" y="32" text-anchor="middle" font-size="8" fill="#15803d">+ HospitalGstTaxDecorator (ALL PASS)</text>
+      </g>
+
+      <g transform="translate(640, 205)">
+        <rect width="260" height="42" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.3"/>
+        <text x="130" y="17" text-anchor="middle" font-size="9" font-weight="600" fill="#166534">EmailNotificationChannel / SmsChannel</text>
+        <text x="130" y="32" text-anchor="middle" font-size="8" fill="#15803d">WorkingHoursRule / AvailabilityRule (ALL PASS)</text>
+      </g>
+
+      <g transform="translate(640, 265)">
+        <rect width="260" height="62" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,2"/>
+        <text x="130" y="16" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b91c1c">Saboteur Implementations (CAUGHT)</text>
+        <text x="10" y="32" font-size="8" fill="#7f1d1d">&bull; MutatingSlotAllocator (breaks side-effect clause)</text>
+        <text x="10" y="44" font-size="8" fill="#7f1d1d">&bull; ThrowingFeeSaboteur (added precondition)</text>
+        <text x="10" y="56" font-size="8" fill="#7f1d1d">&bull; EmptyNotificationSaboteur (empty/null return)</text>
+      </g>
+
+      <!-- Arrows -->
+      <line x1="225" y1="68" x2="310" y2="68" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+      <polyline points="225,215 268,215 268,90 310,90" fill="none" stroke="#1d4ed8" stroke-width="1.3" marker-end="url(#arr)"/>
+      <line x1="225" y1="230" x2="310" y2="190" stroke="#1d4ed8" stroke-width="1.3" marker-end="url(#arr)"/>
+      <line x1="225" y1="275" x2="310" y2="275" stroke="#1d4ed8" stroke-width="1.3" marker-end="url(#arr)"/>
+
+      <polyline points="640,31 598,31 598,65 560,65" fill="none" stroke="#0f766e" stroke-width="1.2" marker-end="url(#impl)"/>
+      <line x1="640" y1="71" x2="560" y2="71" stroke="#0f766e" stroke-width="1.2" marker-end="url(#impl)"/>
+      <polyline points="640,113 598,113 598,80 560,80" fill="none" stroke="#0f766e" stroke-width="1.2" marker-end="url(#impl)"/>
+      <line x1="640" y1="171" x2="560" y2="171" stroke="#0f766e" stroke-width="1.2" marker-end="url(#impl)"/>
+      <line x1="640" y1="255" x2="560" y2="275" stroke="#0f766e" stroke-width="1.2" marker-end="url(#impl)"/>
+      <polyline points="640,296 595,296 595,215 560,215" fill="none" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr)"/>
+    </svg>
+  </div>
+  <p style="font-size: 8.7pt; color: #475569; text-align: center; margin-top: 2px;">
+    <strong>Figure 1:</strong> CO2 Role Interfaces, LSP Implementations, Saboteurs, and Shared Contract Test Architecture.
+  </p>
+
+  <h2>4. Implementation</h2>
+
+  <h3>4.1 Blame-Aware Contract Enforcement (<code>Contracts.java</code> &amp; Exceptions)</h3>
+  <p>
+    Every method states its preconditions and postconditions before/around execution. Exception messages explicitly
+    report which contract clause failed and who broke it:
+  </p>
+  <pre>[PRECONDITION (Caller broke @pre) VIOLATION] Duration must be between 15 and 120 minutes: 5
+[POSTCONDITION (Implementer broke @post) VIOLATION] Appointment status must become CANCELLED
+[INVARIANT (Implementer broke @invariant) VIOLATION] Doctor schedule invariant violated: overlapping slots</pre>
+
+  <h3>4.2 Contract-First <code>SlotAllocator</code> &amp; Three Implementations</h3>
+  <p>
+    <code>SlotAllocator.java</code> defines the full Javadoc contract first—including OPD window limits, conflict-free
+    postconditions, and the pure-query side-effect ban—before any implementation class was written:
+  </p>
+  <ul>
+    <li><code>EarliestSlotAllocator</code>: scans chronologically from <code>windowStart</code> in 15-minute increments.</li>
+    <li><code>LatestSlotAllocator</code>: scans backward from <code>windowEnd</code> to find the latest available slot.</li>
+    <li><code>BufferedGapSlotAllocator</code>: prefers a 15-minute sanitization buffer around existing slots, then falls back to an unbuffered free slot so it <strong>never weakens the base postcondition</strong>.</li>
+  </ul>
+
+  <h2>5. Testing &amp; Results / Discussion</h2>
+  <p>
+    All implementations were evaluated by the single shared harness in <code>BehaviouralContractAndLspTest.java</code>
+    (run via <code>.\run.bat test</code>):
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 36%;">Test Suite / Case</th>
+        <th>Contract / LSP Behaviour Verified</th>
+        <th style="width: 11%;">Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>CO2: Preconditions, Postconditions, Invariants &amp; Blame Messages</code></td>
+        <td>Verifies caller vs. implementer blame strings and <code>Appointment</code> state-machine contracts (<code>confirm</code>, <code>reschedule</code>, <code>complete</code>).</td>
+        <td class="pass">PASS</td>
+      </tr>
+      <tr>
+        <td><code>CO2: Shared SlotAllocator Contract Suite (3 Real Implementations)</code></td>
+        <td>Runs one suite against <code>EarliestSlotAllocator</code>, <code>LatestSlotAllocator</code>, and <code>BufferedGapSlotAllocator</code> (valid slot, empty window, pure query, OPD @pre).</td>
+        <td class="pass">PASS</td>
+      </tr>
+      <tr>
+        <td><code>CO2: Shared Contract Suites Catch Saboteurs</code></td>
+        <td>Proves the shared suites catch a side-effect mutating <code>SlotAllocator</code>, an added-precondition throwing <code>FeeCalculationPolicy</code>, and a null-returning empty <code>NotificationChannel</code>.</td>
+        <td class="pass">PASS</td>
+      </tr>
+      <tr>
+        <td><code>CO2: LSP Substitutability Across All FeeCalculationPolicy Subtypes</code></td>
+        <td>Substitutes Standard, Senior, Insurance, Emergency, and GST-Decorated policies across young/senior &amp; insured/uninsured patients.</td>
+        <td class="pass">PASS</td>
+      </tr>
+      <tr>
+        <td><code>CO2: LSP Substitutability Across All NotificationChannel Subtypes</code></td>
+        <td>Substitutes Email and SMS channels uniformly (accepting <code>Patient</code> so preconditions stay identical).</td>
+        <td class="pass">PASS</td>
+      </tr>
+      <tr>
+        <td><code>CO2: LSP Substitutability Across All SchedulingRule Subtypes</code></td>
+        <td>Substitutes OPD working hours and doctor availability rules uniformly without unexpected exceptions.</td>
+        <td class="pass">PASS</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <pre>=== Observed Test Output ===
+[PASS] CO2: Preconditions, Postconditions, Invariants &amp; Blame Messages
+[PASS] CO2: Shared SlotAllocator Contract Suite (3 Real Implementations)
+[PASS] CO2: Shared Contract Suites Catch Saboteurs (Side-Effect / Throwing / Empty Override)
+[PASS] CO2: LSP Substitutability Across All FeeCalculationPolicy Subtypes
+[PASS] CO2: LSP Substitutability Across All NotificationChannel Subtypes
+[PASS] CO2: LSP Substitutability Across All SchedulingRule Subtypes
+BehaviouralContractAndLspTest (CO2): 6 passed, 0 failed</pre>
+
+  <p>
+    <strong>Discussion:</strong> During design of <code>BufferedGapSlotAllocator</code>, returning
+    <code>Optional.empty()</code> when only an unbuffered slot existed would have silently weakened the
+    <code>SlotAllocator</code> postcondition (an LSP violation). Adding a conflict-free fallback preserved strict
+    LSP substitutability while still preferring buffered slots whenever available.
+  </p>
+
+  <h2>6. Conclusion</h2>
+  <p>
+    Stating preconditions, postconditions, invariants, and side-effect rules before implementation turned abstract
+    interfaces into verifiable contracts. Role interfaces at real seams enabled one shared test suite to judge all
+    implementations uniformly and reject saboteurs exhibiting throwing overrides, empty overrides, added preconditions,
+    or hidden state mutations.
+  </p>
+
+  <h2>7. Future Work</h2>
+  <ul>
+    <li><strong>CO3 Extension:</strong> Measure coupling/cohesion, refactor monolithic coordination (God Class baseline) into SOLID single-responsibility services, apply Dependency Inversion across repository/payment ports, and demonstrate Strategy, Decorator, Factory, Observer, and Facade patterns.</li>
+    <li><strong>Production Integration:</strong> Back <code>SlotAllocator</code> and scheduling rules with persistent clinic calendars and holiday schedules.</li>
+  </ul>
+
+</body>
+</html>
