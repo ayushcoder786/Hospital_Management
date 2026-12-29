@@ -12,10 +12,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- * Factory Pattern: Creates properly initialized {@link Appointment} aggregates with
- * category-specific durations, clinical priorities, and sequential typed IDs.
- */
+
 public class AppointmentFactory {
 
     private final AtomicInteger sequence = new AtomicInteger(1000);
